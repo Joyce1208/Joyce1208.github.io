@@ -1,0 +1,905 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyce - Data Analyst Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        secondary: '#f8fafc',
+                        accent: '#e2e8f0'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'fadeInUp': 'fadeInUp 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes glow {
+            from { box-shadow: 0 0 20px #5D5CDE40; }
+            to { box-shadow: 0 0 30px #5D5CDE60, 0 0 40px #5D5CDE40; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #5D5CDE, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientMove 3s ease infinite;
+        }
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .tech-grid {
+            background-image: 
+                linear-gradient(rgba(93, 92, 222, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(93, 92, 222, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .floating-shapes::before,
+        .floating-shapes::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #5D5CDE20, #8B5CF620);
+            animation: float 8s ease-in-out infinite;
+        }
+        .floating-shapes::before {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        .floating-shapes::after {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 0 25px 50px rgba(93, 92, 222, 0.2);
+        }
+        .skill-progress {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #f1f5f9, #e2e8f0);
+        }
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: left 0.8s ease;
+        }
+        .skill-progress:hover::after {
+            left: 100%;
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid #5D5CDE;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #5D5CDE }
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body class="bg-gray-50 text-gray-800 font-sans overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-lg shadow-lg z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold gradient-text">Joyce.dev</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary transition-all duration-300 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#about" class="text-gray-600 hover:text-primary transition-all duration-300 relative group">
+                        About
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#skills" class="text-gray-600 hover:text-primary transition-all duration-300 relative group">
+                        Skills
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#projects" class="text-gray-600 hover:text-primary transition-all duration-300 relative group">
+                        Projects
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-purple-600 transition-all duration-300 transform hover:scale-105">
+                        Hire Me
+                    </a>
+                </div>
+                <button class="md:hidden text-gray-600" onclick="toggleMobile()">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white/95 backdrop-blur-lg border-t border-gray-100">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#home" class="block py-3 text-gray-600 hover:text-primary border-b border-gray-100">Home</a>
+                <a href="#about" class="block py-3 text-gray-600 hover:text-primary border-b border-gray-100">About</a>
+                <a href="#skills" class="block py-3 text-gray-600 hover:text-primary border-b border-gray-100">Skills</a>
+                <a href="#projects" class="block py-3 text-gray-600 hover:text-primary border-b border-gray-100">Projects</a>
+                <a href="#contact" class="block py-3 text-primary font-semibold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden tech-grid">
+        <div class="floating-shapes"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-purple-500/5 to-pink-500/5"></div>
+        
+        <!-- Floating geometric shapes -->
+        <div class="absolute top-20 left-20 w-20 h-20 border-2 border-primary/30 rotate-45 animate-spin-slow"></div>
+        <div class="absolute bottom-32 right-32 w-16 h-16 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full animate-bounce-slow"></div>
+        <div class="absolute top-1/2 left-10 w-12 h-12 bg-primary/20 transform rotate-12 animate-pulse"></div>
+        
+        <div class="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <div class="animate-fadeInUp">
+                <!-- Animated Avatar -->
+                <div class="w-40 h-40 mx-auto mb-8 relative">
+                    <div class="w-full h-full bg-gradient-to-br from-primary via-purple-500 to-pink-500 rounded-full animate-pulse-slow"></div>
+                    <div class="absolute inset-3 bg-white rounded-full flex items-center justify-center animate-glow">
+                        <i class="fas fa-chart-area text-5xl text-primary animate-bounce-slow"></i>
+                    </div>
+                    <div class="absolute -top-2 -right-2 w-8 h-8 bg-green-400 rounded-full border-4 border-white animate-pulse"></div>
+                </div>
+                
+                <h1 class="text-6xl md:text-8xl font-bold mb-6">
+                    Hi, I'm <span class="gradient-text">Joyce</span>
+                </h1>
+                
+                <div class="h-20 mb-8">
+                    <p class="text-2xl md:text-3xl text-gray-600 typewriter">
+                        Data Analyst from Hong Kong
+                    </p>
+                </div>
+                
+                <p class="text-xl md:text-2xl text-gray-500 mb-12 leading-relaxed max-w-3xl mx-auto">
+                    Transforming complex data into <span class="text-primary font-semibold">actionable insights</span> 
+                    through visualization, statistical analysis, and data-driven decision making
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center gap-6 mb-16">
+                    <button onclick="document.getElementById('projects').scrollIntoView({behavior: 'smooth'})" class="group bg-primary text-white px-10 py-4 rounded-full font-semibold hover:bg-purple-600 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl relative overflow-hidden">
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fas fa-rocket mr-2 group-hover:animate-bounce"></i>
+                            View My Work
+                        </span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-pink-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                    </button>
+                    <button onclick="downloadResume()" class="group border-2 border-primary text-primary px-10 py-4 rounded-full font-semibold hover:bg-primary hover:text-white transition-all duration-300 transform hover:scale-105 relative overflow-hidden">
+                        <span class="relative z-10 flex items-center justify-center">
+                            <i class="fas fa-download mr-2 group-hover:animate-bounce"></i>
+                            Download CV
+                        </span>
+                    </button>
+                </div>
+                
+                <!-- Tech Stack Icons -->
+                <div class="flex justify-center space-x-8 mb-8">
+                    <div class="animate-float group cursor-pointer">
+                        <div class="w-16 h-16 bg-blue-500/10 rounded-2xl flex items-center justify-center group-hover:bg-blue-500/20 transition-all duration-300">
+                            <i class="fab fa-python text-3xl text-blue-600 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-xs text-center mt-2 text-gray-500">Python</p>
+                    </div>
+                    <div class="animate-float group cursor-pointer" style="animation-delay: 0.5s;">
+                        <div class="w-16 h-16 bg-green-500/10 rounded-2xl flex items-center justify-center group-hover:bg-green-500/20 transition-all duration-300">
+                            <i class="fas fa-file-excel text-3xl text-green-600 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-xs text-center mt-2 text-gray-500">Excel</p>
+                    </div>
+                    <div class="animate-float group cursor-pointer" style="animation-delay: 1s;">
+                        <div class="w-16 h-16 bg-yellow-500/10 rounded-2xl flex items-center justify-center group-hover:bg-yellow-500/20 transition-all duration-300">
+                            <i class="fas fa-chart-bar text-3xl text-yellow-600 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-xs text-center mt-2 text-gray-500">Power BI</p>
+                    </div>
+                    <div class="animate-float group cursor-pointer" style="animation-delay: 1.5s;">
+                        <div class="w-16 h-16 bg-purple-500/10 rounded-2xl flex items-center justify-center group-hover:bg-purple-500/20 transition-all duration-300">
+                            <i class="fas fa-database text-3xl text-purple-600 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-xs text-center mt-2 text-gray-500">SQL</p>
+                    </div>
+                </div>
+                
+                <!-- Scroll Indicator -->
+                <div class="animate-bounce">
+                    <i class="fas fa-chevron-down text-2xl text-primary"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">About Me</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500 mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-slideInLeft">
+                    <div class="card-3d bg-gradient-to-br from-primary/10 via-purple-500/10 to-pink-500/10 rounded-3xl p-10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-primary/20 to-transparent rounded-bl-full"></div>
+                        <div class="absolute bottom-0 left-0 w-32 h-32 bg-gradient-to-tr from-purple-500/20 to-transparent rounded-tr-full"></div>
+                        
+                        <div class="relative z-10">
+                            <div class="flex items-center mb-8">
+                                <div class="w-20 h-20 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center mr-6">
+                                    <i class="fas fa-map-marker-alt text-3xl text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-3xl font-bold text-gray-800">Joyce</h3>
+                                    <p class="text-xl text-primary font-semibold">Hong Kong • Data Analyst</p>
+                                </div>
+                            </div>
+                            
+                            <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                                I am a passionate Data Analyst specializing in <span class="text-primary font-semibold">data visualization</span>, 
+                                <span class="text-purple-600 font-semibold">statistical analysis</span>, and 
+                                <span class="text-pink-600 font-semibold">data-driven decision-making</span>. 
+                                I transform complex datasets into actionable insights that drive business success.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-4 bg-white/50 rounded-xl">
+                                    <i class="fas fa-chart-line text-2xl text-primary mb-2"></i>
+                                    <p class="font-semibold text-sm">Data Viz</p>
+                                </div>
+                                <div class="text-center p-4 bg-white/50 rounded-xl">
+                                    <i class="fas fa-calculator text-2xl text-purple-600 mb-2"></i>
+                                    <p class="font-semibold text-sm">Statistics</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-slideInRight space-y-8">
+                    <div>
+                        <h3 class="text-3xl font-bold mb-8 text-primary">What I Bring</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border-l-4 border-blue-400 card-3d">
+                                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-eye text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800 mb-2">Data Visualization</h4>
+                                    <p class="text-gray-600">Creating compelling visual stories from complex datasets</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-6 bg-gradient-to-r from-purple-50 to-violet-50 rounded-2xl border-l-4 border-purple-400 card-3d">
+                                <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-brain text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800 mb-2">Statistical Analysis</h4>
+                                    <p class="text-gray-600">Advanced analytical techniques to uncover hidden patterns</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 p-6 bg-gradient-to-r from-pink-50 to-rose-50 rounded-2xl border-l-4 border-pink-400 card-3d">
+                                <div class="w-12 h-12 bg-pink-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-lightbulb text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-gray-800 mb-2">Strategic Insights</h4>
+                                    <p class="text-gray-600">Data-driven recommendations for business growth</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Job Seeking Alert -->
+                    <div class="p-8 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-500 rounded-2xl text-white card-3d">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-briefcase text-2xl"></i>
+                            </div>
+                            <h4 class="text-2xl font-bold">Open to Opportunities</h4>
+                        </div>
+                        <p class="text-lg leading-relaxed">
+                            I'm actively seeking new challenges where I can apply my analytical expertise 
+                            to drive meaningful business outcomes. Let's create something amazing together!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">Technical Skills</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    My toolkit for transforming raw data into powerful insights
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Python -->
+                <div class="card-3d bg-white p-8 rounded-3xl shadow-xl text-center group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            <i class="fab fa-python text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Python</h3>
+                        <p class="text-gray-600 mb-6">Pandas, NumPy, Matplotlib, Seaborn</p>
+                        <div class="skill-progress bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-3 rounded-full" style="width: 85%"></div>
+                        </div>
+                        <span class="text-sm text-gray-500">Advanced</span>
+                    </div>
+                </div>
+                
+                <!-- Excel -->
+                <div class="card-3d bg-white p-8 rounded-3xl shadow-xl text-center group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-green-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-green-500 to-green-600 rounded-3xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            <i class="fas fa-file-excel text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Excel</h3>
+                        <p class="text-gray-600 mb-6">Pivot Tables, VLOOKUP, Macros, VBA</p>
+                        <div class="skill-progress bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-gradient-to-r from-green-500 to-green-600 h-3 rounded-full" style="width: 90%"></div>
+                        </div>
+                        <span class="text-sm text-gray-500">Expert</span>
+                    </div>
+                </div>
+                
+                <!-- Power BI -->
+                <div class="card-3d bg-white p-8 rounded-3xl shadow-xl text-center group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/5 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-3xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            <i class="fas fa-chart-line text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Power BI</h3>
+                        <p class="text-gray-600 mb-6">Dashboards, DAX, Data Modeling</p>
+                        <div class="skill-progress bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-gradient-to-r from-yellow-500 to-orange-500 h-3 rounded-full" style="width: 80%"></div>
+                        </div>
+                        <span class="text-sm text-gray-500">Proficient</span>
+                    </div>
+                </div>
+                
+                <!-- SQL -->
+                <div class="card-3d bg-white p-8 rounded-3xl shadow-xl text-center group relative overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-purple-500 to-indigo-500 rounded-3xl flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                            <i class="fas fa-database text-4xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">SQL</h3>
+                        <p class="text-gray-600 mb-6">Queries, Joins, Subqueries, ETL</p>
+                        <div class="skill-progress bg-gray-200 rounded-full h-3 mb-2">
+                            <div class="bg-gradient-to-r from-purple-500 to-indigo-500 h-3 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <span class="text-sm text-gray-500">Intermediate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-30"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">Featured Projects</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Real-world applications of data science and analytics
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-10">
+                <!-- Project 1 -->
+                <div class="card-3d bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="p-8">
+                        <div class="w-20 h-20 mb-6 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-chart-line text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Stock Price Analysis</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Comprehensive analysis of stock market trends using Python and YFinance API. 
+                            Implemented technical indicators and predictive modeling for investment insights.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-200 text-blue-800 rounded-full text-sm font-medium">Python</span>
+                            <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-sm font-medium">YFinance</span>
+                            <span class="px-3 py-1 bg-purple-200 text-purple-800 rounded-full text-sm font-medium">Pandas</span>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-3 rounded-xl font-semibold hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            View Details
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="card-3d bg-gradient-to-br from-green-50 to-emerald-100 rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="p-8">
+                        <div class="w-20 h-20 mb-6 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-globe-americas text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Weather Data Analysis</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Comprehensive weather data analysis for Hong Kong using METEO API. 
+                            Built interactive visualizations and statistical analysis to understand climate patterns and trends.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-green-200 text-green-800 rounded-full text-sm font-medium">Data Mining</span>
+                            <span class="px-3 py-1 bg-emerald-200 text-emerald-800 rounded-full text-sm font-medium">Climate Data</span>
+                            <span class="px-3 py-1 bg-teal-200 text-teal-800 rounded-full text-sm font-medium">Visualization</span>
+                        </div>
+                        <button onclick="window.open('https://github.com/Joyce1208/Weather-Data-Analysis', '_blank')" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-white py-3 rounded-xl font-semibold hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105">
+                            <i class="fab fa-github mr-2"></i>
+                            View on GitHub
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="card-3d bg-gradient-to-br from-purple-50 to-pink-100 rounded-3xl overflow-hidden shadow-xl group">
+                    <div class="p-8">
+                        <div class="w-20 h-20 mb-6 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i class="fas fa-brain text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-800">Stock Price Prediction</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Machine learning approach to predict future stock prices using historical data. 
+                            Implemented with Python and Pandas for accurate forecasting models.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-purple-200 text-purple-800 rounded-full text-sm font-medium">Python</span>
+                            <span class="px-3 py-1 bg-pink-200 text-pink-800 rounded-full text-sm font-medium">Pandas</span>
+                            <span class="px-3 py-1 bg-indigo-200 text-indigo-800 rounded-full text-sm font-medium">ML</span>
+                        </div>
+                        <button class="w-full bg-gradient-to-r from-purple-500 to-pink-600 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-700 transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-external-link-alt mr-2"></i>
+                            View Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies Section -->
+    <section class="py-24 bg-gradient-to-br from-gray-50 to-gray-100 relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20">
+                <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">Beyond Data</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500 mx-auto rounded-full mb-6"></div>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    What I love doing when I'm not analyzing data
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <!-- Music -->
+                <div class="text-center card-3d bg-white p-10 rounded-3xl shadow-xl group">
+                    <div class="w-28 h-28 mx-auto mb-8 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center animate-float group-hover:animate-bounce">
+                        <i class="fas fa-music text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Learning Music</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Music is my creative outlet and helps me think differently about patterns and rhythms. 
+                        Whether it's learning new instruments or exploring different genres, music fuels my creativity 
+                        and often inspires new approaches to data visualization.
+                    </p>
+                    <div class="mt-6 flex justify-center space-x-4">
+                        <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-guitar text-purple-600"></i>
+                        </div>
+                        <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-piano text-pink-600"></i>
+                        </div>
+                        <div class="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-microphone text-indigo-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Yoga -->
+                <div class="text-center card-3d bg-white p-10 rounded-3xl shadow-xl group">
+                    <div class="w-28 h-28 mx-auto mb-8 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center animate-float group-hover:animate-bounce" style="animation-delay: 0.5s;">
+                        <i class="fas fa-spa text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-6 text-gray-800">Yoga Practice</h3>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        Yoga keeps me centered and mindful, essential qualities for any data analyst. 
+                        The practice of mindfulness and body awareness helps me maintain focus during 
+                        complex analysis and brings clarity to problem-solving approaches.
+                    </p>
+                    <div class="mt-6 flex justify-center space-x-4">
+                        <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-leaf text-green-600"></i>
+                        </div>
+                        <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-heart text-emerald-600"></i>
+                        </div>
+                        <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-meditation text-teal-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-primary/10 via-purple-500/10 to-pink-500/10 relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-30"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold gradient-text mb-6">Let's Create Together</h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-purple-500 to-pink-500 mx-auto rounded-full mb-8"></div>
+                <p class="text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    Ready to turn data into your competitive advantage? 
+                    I'm excited to discuss how we can drive your business forward together.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-3xl shadow-2xl p-12 animate-glow max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-left space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-8 gradient-text">Why Hire Me?</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-rocket text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Immediate Impact</h4>
+                                        <p class="text-gray-600">Ready to contribute from day one</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-purple-50 to-violet-50 rounded-2xl">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-violet-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-users text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Team Player</h4>
+                                        <p class="text-gray-600">Collaborative and communicative</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl">
+                                    <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-chart-line text-white text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg">Results-Driven</h4>
+                                        <p class="text-gray-600">Focus on measurable outcomes</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-gradient-to-br from-primary via-purple-500 to-pink-500 text-white p-8 rounded-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full -mr-10 -mt-10"></div>
+                            <div class="absolute bottom-0 left-0 w-16 h-16 bg-white/10 rounded-full -ml-8 -mb-8"></div>
+                            
+                            <div class="relative z-10">
+                                <h4 class="text-2xl font-bold mb-6">Let's Connect!</h4>
+                                <div class="space-y-4 text-left">
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-map-marker-alt text-xl"></i>
+                                        <span>Hong Kong • Open to Remote</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-clock text-xl"></i>
+                                        <span>Available Immediately</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-briefcase text-xl"></i>
+                                        <span>Full-time Opportunities</span>
+                                    </div>
+                                    <div class="flex items-center space-x-3">
+                                        <i class="fas fa-handshake text-xl"></i>
+                                        <span>Contract &amp; Freelance</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 space-y-4">
+                            <button onclick="openContactModal()" class="w-full bg-primary text-white py-4 rounded-2xl font-semibold hover:bg-purple-600 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl text-lg">
+                                <i class="fas fa-envelope mr-3"></i>
+                                Get In Touch
+                            </button>
+                            <button onclick="downloadResume()" class="w-full border-2 border-primary text-primary py-4 rounded-2xl font-semibold hover:bg-primary hover:text-white transition-all duration-300 text-lg">
+                                <i class="fas fa-download mr-3"></i>
+                                Download Resume
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16 relative overflow-hidden">
+        <div class="absolute inset-0 tech-grid opacity-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="mb-12">
+                <h3 class="text-4xl font-bold gradient-text mb-6">Joyce</h3>
+                <p class="text-xl text-gray-400 mb-8">Turning Data Into Intelligence • Hong Kong</p>
+                <div class="flex justify-center space-x-8 text-2xl">
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors transform hover:scale-110">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors transform hover:scale-110">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-primary transition-colors transform hover:scale-110">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-400 text-lg">
+                    © 2024 Joyce Chen. Crafted with 💜 and a passion for data.
+                </p>
+                <p class="text-gray-500 mt-2">
+                    Available for immediate hire • Let's build something amazing together
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-10 max-w-lg w-full mx-4 animate-fadeInUp shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-primary to-purple-600 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-envelope text-3xl text-white"></i>
+                </div>
+                <h3 class="text-3xl font-bold gradient-text mb-4">Let's Connect</h3>
+                <p class="text-gray-600 text-lg">Ready to discuss opportunities?</p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border-l-4 border-blue-400">
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-envelope text-2xl text-blue-600"></i>
+                        <div>
+                            <div class="font-bold text-lg text-gray-800">Email</div>
+                            <div class="text-gray-600">joycelokawai@gmail.com</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 bg-gradient-to-r from-purple-50 to-violet-50 rounded-2xl border-l-4 border-purple-400">
+                    <div class="flex items-center space-x-4">
+                        <i class="fab fa-linkedin text-2xl text-purple-600"></i>
+                        <div>
+                            <div class="font-bold text-lg text-gray-800">LinkedIn</div>
+                            <div class="text-gray-600">linkedin.com/in/joyce-data-hk</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl border-l-4 border-green-400">
+                    <div class="flex items-center space-x-4">
+                        <i class="fas fa-map-marker-alt text-2xl text-green-600"></i>
+                        <div>
+                            <div class="font-bold text-lg text-gray-800">Location</div>
+                            <div class="text-gray-600">Hong Kong • Open to Remote</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="closeContactModal()" class="w-full mt-8 bg-gradient-to-r from-primary to-purple-600 text-white py-4 rounded-2xl font-semibold hover:from-purple-600 hover:to-pink-600 transition-all duration-300 text-lg">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobile() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Contact modal functions
+        function openContactModal() {
+            document.getElementById('contact-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contact-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Download resume function
+        function downloadResume() {
+            // Create a simple resume content
+            const resumeContent = `
+JOYCE CHEN - DATA ANALYST
+Hong Kong • joyce.dataanalyst@email.com
+
+SKILLS:
+• Python (Pandas, NumPy, Matplotlib, Seaborn)
+• Excel (Advanced formulas, Pivot tables, VBA)
+• Power BI (Dashboards, DAX, Data modeling)
+• SQL (Queries, Joins, ETL processes)
+
+PROJECTS:
+• Stock Price Analysis with Python and YFinance
+• Global Warming Data Collection and Analysis
+• Stock Price Prediction with Machine Learning
+
+HOBBIES:
+• Learning Music
+• Yoga Practice
+
+STATUS: Actively seeking new opportunities
+            `;
+            
+            const blob = new Blob([resumeContent], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Joyce_Chen_Resume.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Close mobile menu when clicking links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.card-3d, .animate-slideInLeft, .animate-slideInRight').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('contact-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // Parallax effect for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.floating-shapes');
+            shapes.forEach(shape => {
+                const speed = 0.5;
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add loading animation
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+        });
+    </script>
+
+
+</body></html>
